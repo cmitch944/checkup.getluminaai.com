@@ -20,7 +20,20 @@
   header.site a{color:#fff;text-decoration:none;font-weight:600}
   .hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 70%);color:#fff;padding:44px 20px 40px}
   .wrap{max-width:880px;margin:0 auto}
-  .hero h1{font-size:34px;line-height:1.15;margin:0 0 12px}
+  .hero h1{font-size:40px;line-height:1.12;margin:0 0 12px}
+  .pill{display:inline-block;border:1px solid #3d5a94;color:#c9d4ec;border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:700;letter-spacing:.08em;margin-bottom:18px}
+  .pill .dot{color:var(--good)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;border-top:1px solid #26355c;padding-top:20px;max-width:760px}
+  .stats .num{font-size:30px;font-weight:800;color:#fff}
+  .stats .cap{font-size:13.5px;color:#8fa1c4;line-height:1.45;margin-top:4px}
+  .stats .cap b{color:#c9d4ec}
+  .covers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
+  .cov{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:#fbfcfe}
+  .cov h3{margin:0 0 8px;font-size:15.5px}
+  .cov h3 span{color:var(--accent);font-weight:800}
+  .cov ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.65}
+  .bench{margin-top:16px;background:#eef3ff;border:1px solid #cfddff;border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.55}
+  .bench b{color:var(--ink)}
   .hero h1 em{font-style:normal;color:var(--accent2)}
   .hero p{font-size:17px;line-height:1.55;color:#c9d4ec;margin:0 0 10px;max-width:640px}
   .hero .fine{font-size:13px;color:#8fa1c4}
@@ -32,7 +45,7 @@
   input[type=text],input[type=email],input[type=tel],input[type=url]{
     width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:9px;font-size:16px;background:#fbfcfe}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-  @media (max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:28px}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:31px}.stats{grid-template-columns:1fr 1fr}.stats .num{font-size:25px}.covers{grid-template-columns:1fr}}
   fieldset{border:1px solid var(--line);border-radius:10px;margin:16px 0 0;padding:12px 14px 8px}
   legend{font-weight:600;font-size:14px;padding:0 6px}
   .opt{display:block;font-size:15px;padding:7px 8px;border-radius:8px;cursor:pointer}
@@ -85,9 +98,16 @@
 
 <section class="hero">
   <div class="wrap">
+    <div class="pill"><span class="dot">&#9679;</span>&nbsp; FREE &nbsp;&bull;&nbsp; ABOUT A MINUTE &nbsp;&bull;&nbsp; NO OBLIGATION</div>
     <h1>The free Speed to Lead&trade; <em>Checkup</em> for dealers</h1>
     <p>Your next lead is sizing you up at 9:40 PM — long after the showroom lights go off. Enter your website below and see, in about a minute, exactly where that lead can reach you&hellip; and where they quietly leak away to the next store.</p>
     <p class="fine">Free. No pitch attached. The results are yours either way.</p>
+    <div class="stats">
+      <div><div class="num">&lt;30 sec</div><div class="cap">Target first response with <b>Speed to Lead&trade;</b></div></div>
+      <div><div class="num">78%</div><div class="cap">Of buyers choose the business that <b>answers first</b>*</div></div>
+      <div><div class="num">24/7</div><div class="cap">Coverage — <b>nights, weekends &amp; holidays</b></div></div>
+    </div>
+    <p class="fine" style="margin-top:12px">*The speed-to-lead principle this checkup is scored on: the first store to answer usually wins the deal.</p>
   </div>
 </section>
 
@@ -98,6 +118,42 @@
       <h2>Meet Luna — live, right now</h2>
       <p class="sub">Before you run a single number: this is Luna, the same live video agent your shoppers would meet on your site at 9:40 PM. Tap in and ask her anything — including what she'd find on yours.</p>
       <iframe class="lunaFrame" src="https://luna-live-token.netlify.app/widget-ai.html" allow="microphone; camera; autoplay" title="Luna Live — Lumina AI"></iframe>
+    </div>
+
+    <div class="card">
+      <h2>What this checkup covers</h2>
+      <p class="sub">Ten checks on your live website — run the way a shopper experiences it — plus three honest questions only you can answer. Scored out of 100, in three parts.</p>
+      <div class="covers">
+        <div class="cov">
+          <h3><span>40 pts</span> — Can a lead reach you?</h3>
+          <ul>
+            <li>Site loads securely (HTTPS)</li>
+            <li>Tap-to-call phone number</li>
+            <li>Phone number easy to find</li>
+            <li>Lead form or application path</li>
+            <li>Live chat or instant messaging</li>
+          </ul>
+        </div>
+        <div class="cov">
+          <h3><span>30 pts</span> — Can they size you up?</h3>
+          <ul>
+            <li>Inventory a shopper can browse</li>
+            <li>Store hours listed</li>
+            <li>Store address listed</li>
+            <li>Reviews or ratings on display</li>
+            <li>Built for mobile shoppers</li>
+          </ul>
+        </div>
+        <div class="cov">
+          <h3><span>30 pts</span> — Ready around the clock?</h3>
+          <ul>
+            <li>What happens to a 9:40 PM lead</li>
+            <li>How fast you usually reply</li>
+            <li>Who answers after close</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bench"><b>We ran ours first.</b> Miracle Motors — the store where Speed to Lead&trade; runs live every day — scored <b>94 out of 100</b>. The points it dropped were small stuff on the website itself. The fixes are small. The leaks aren't.</div>
     </div>
 
     <div class="card" id="formCard">
