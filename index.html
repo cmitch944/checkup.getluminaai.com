@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Speed-to-Lead Checkup for Dealers — Lumina AI</title>
+<meta name="description" content="Enter your dealership's website and see, in about a minute, exactly where leads reach you — and where they leak away. Free, from Lumina AI.">
+<style>
+  :root{
+    --ink:#0e1526; --ink2:#16213c; --card:#ffffff; --paper:#f4f6fb;
+    --text:#1b2436; --muted:#5b6a85; --line:#dde3ef;
+    --accent:#2f6bff; --accent2:#7aa5ff; --good:#1d9e75; --bad:#d64545;
+    --gold:#e8a33d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--text)}
+  header.site{background:var(--ink);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  header.site .brand{font-weight:800;letter-spacing:.02em;font-size:18px}
+  header.site .brand span{color:var(--accent2)}
+  header.site a{color:#fff;text-decoration:none;font-weight:600}
+  .hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 70%);color:#fff;padding:44px 20px 40px}
+  .wrap{max-width:880px;margin:0 auto}
+  .hero h1{font-size:34px;line-height:1.15;margin:0 0 12px}
+  .hero h1 em{font-style:normal;color:var(--accent2)}
+  .hero p{font-size:17px;line-height:1.55;color:#c9d4ec;margin:0 0 10px;max-width:640px}
+  .hero .fine{font-size:13px;color:#8fa1c4}
+  main{padding:26px 20px 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 2px 10px rgba(14,21,38,.05)}
+  .card h2{margin:0 0 6px;font-size:21px}
+  .card .sub{color:var(--muted);font-size:14px;margin:0 0 16px;line-height:1.5}
+  label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+  input[type=text],input[type=email],input[type=tel],input[type=url]{
+    width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:9px;font-size:16px;background:#fbfcfe}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:28px}}
+  fieldset{border:1px solid var(--line);border-radius:10px;margin:16px 0 0;padding:12px 14px 8px}
+  legend{font-weight:600;font-size:14px;padding:0 6px}
+  .opt{display:block;font-size:15px;padding:7px 8px;border-radius:8px;cursor:pointer}
+  .opt:hover{background:#f0f4fd}
+  .opt input{margin-right:9px}
+  button.run{
+    margin-top:20px;width:100%;padding:15px;border:0;border-radius:10px;cursor:pointer;
+    background:var(--accent);color:#fff;font-size:17px;font-weight:700}
+  button.run:disabled{opacity:.55;cursor:wait}
+  .err{display:none;background:#fdecec;border:1px solid #f3c2c2;color:#8c2626;border-radius:10px;padding:13px 15px;font-size:15px;line-height:1.5;margin-top:16px}
+  #results{display:none}
+  .scoreRow{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .scoreBig{font-size:64px;font-weight:800;line-height:1;color:var(--ink)}
+  .scoreBig small{font-size:20px;color:var(--muted);font-weight:600}
+  .verdict{font-size:17px;line-height:1.5;max-width:520px}
+  .bars{margin-top:18px}
+  .barRow{display:grid;grid-template-columns:170px 1fr 44px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+  .barTrack{background:#e7ecf6;border-radius:99px;height:12px;overflow:hidden}
+  .barFill{height:100%;background:var(--accent);border-radius:99px}
+  .barVal{text-align:right;font-weight:700}
+  ul.checks{list-style:none;margin:6px 0 0;padding:0}
+  ul.checks li{padding:11px 2px;border-top:1px solid var(--line);display:grid;grid-template-columns:26px 1fr;gap:8px}
+  ul.checks .ic{font-weight:800;font-size:16px}
+  .pass{color:var(--good)} .fail{color:var(--bad)}
+  ul.checks .lbl{font-weight:700;font-size:15px}
+  ul.checks .dtl{color:var(--muted);font-size:14px;line-height:1.5;margin-top:2px}
+  ol.fixes{margin:8px 0 0;padding-left:22px}
+  ol.fixes li{margin:13px 0}
+  ol.fixes .ft{font-weight:700;font-size:16px}
+  ol.fixes .fw{color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:2px}
+  .cta{background:var(--ink);color:#fff;border-radius:14px;padding:24px;margin-bottom:20px}
+  .cta h2{margin:0 0 8px;font-size:22px}
+  .cta p{color:#c9d4ec;line-height:1.55;margin:0 0 16px;font-size:15.5px}
+  .cta a.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:10px;font-size:16px}
+  .cta .alt{margin-top:14px;font-size:14.5px;color:#c9d4ec}
+  .cta .alt a{color:var(--accent2)}
+  .printBtn{background:none;border:1px solid var(--line);border-radius:9px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--text)}
+  footer.site{padding:8px 20px 34px;color:var(--muted);font-size:13px;line-height:1.6}
+  footer.site .wrap{border-top:1px solid var(--line);padding-top:16px}
+  .lunaFrame{width:100%;height:660px;border:0;border-radius:12px;background:#0e1526}
+  @media print{header.site,.hero .fine,#formCard,.cta .alt,.printBtn{display:none}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">LUMINA <span>AI</span></div>
+  <a href="tel:+16107728108">(610) 772-8108</a>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>The free Speed to Lead&trade; <em>Checkup</em> for dealers</h1>
+    <p>Your next lead is sizing you up at 9:40 PM — long after the showroom lights go off. Enter your website below and see, in about a minute, exactly where that lead can reach you&hellip; and where they quietly leak away to the next store.</p>
+    <p class="fine">Free. No pitch attached. The results are yours either way.</p>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <div class="card" id="formCard">
+      <h2>Run your checkup</h2>
+      <p class="sub">We scan your public website the way a shopper experiences it, and combine it with three honest questions only you can answer. Nothing is installed, nothing is changed — this is a look from the outside in.</p>
+      <form id="checkupForm">
+        <div class="grid">
+          <div>
+            <label class="f" for="store">Dealership name</label>
+            <input type="text" id="store" autocomplete="organization" placeholder="e.g. Miracle Motors" required>
+          </div>
+          <div>
+            <label class="f" for="website">Dealership website</label>
+            <input type="text" id="website" inputmode="url" placeholder="e.g. yourstore.com" required>
+          </div>
+          <div>
+            <label class="f" for="name">Your name</label>
+            <input type="text" id="name" autocomplete="name" placeholder="First and last" required>
+          </div>
+          <div>
+            <label class="f" for="phone">Mobile phone</label>
+            <input type="tel" id="phone" autocomplete="tel" placeholder="(555) 555-5555" required>
+          </div>
+        </div>
+        <label class="f" for="email">Email — for your full report</label>
+        <input type="email" id="email" autocomplete="email" placeholder="you@yourstore.com" required>
+
+        <fieldset>
+          <legend>A lead lands on your site at 9:40 PM. What happens?</legend>
+          <label class="opt"><input type="radio" name="afterHoursLead" value="instant" required>We answer right away — automatically, any hour</label>
+          <label class="opt"><input type="radio" name="afterHoursLead" value="inbox">It waits in an inbox until morning</label>
+          <label class="opt"><input type="radio" name="afterHoursLead" value="missed">Honestly? It might get missed</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>How fast does your store usually reply to a web lead?</legend>
+          <label class="opt"><input type="radio" name="replySpeed" value="under5" required>Under 5 minutes</label>
+          <label class="opt"><input type="radio" name="replySpeed" value="hour">Within the hour</label>
+          <label class="opt"><input type="radio" name="replySpeed" value="sameday">Same day, usually</label>
+          <label class="opt"><input type="radio" name="replySpeed" value="nextday">Next day — or later</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your phone rings at 7:30 PM, after close. Who answers?</legend>
+          <label class="opt"><input type="radio" name="afterHoursPhone" value="person" required>A person — we forward or staff it</label>
+          <label class="opt"><input type="radio" name="afterHoursPhone" value="service">An answering service or AI</label>
+          <label class="opt"><input type="radio" name="afterHoursPhone" value="voicemail">Voicemail</label>
+        </fieldset>
+
+        <button class="run" id="runBtn" type="submit">Run my free checkup &rarr;</button>
+        <div class="err" id="errBox"></div>
+      </form>
+    </div>
+
+    <div id="results">
+      <div class="card">
+        <h2 id="resTitle">Your scorecard</h2>
+        <p class="sub" id="resUrl"></p>
+        <div class="scoreRow">
+          <div class="scoreBig"><span id="scoreNum">–</span><small> / 100</small></div>
+          <div class="verdict" id="verdict"></div>
+        </div>
+        <div class="bars">
+          <div class="barRow"><div>Can a lead reach you?</div><div class="barTrack"><div class="barFill" id="barReach"></div></div><div class="barVal" id="valReach"></div></div>
+          <div class="barRow"><div>Can they size you up?</div><div class="barTrack"><div class="barFill" id="barEval"></div></div><div class="barVal" id="valEval"></div></div>
+          <div class="barRow"><div>Ready around the clock?</div><div class="barTrack"><div class="barFill" id="barOn"></div></div><div class="barVal" id="valOn"></div></div>
+        </div>
+        <p style="margin-top:16px"><button class="printBtn" onclick="window.print()">Print / save this scorecard</button></p>
+      </div>
+
+      <div class="card">
+        <h2>What the scan found</h2>
+        <p class="sub">Checked against your live homepage, the way a shopper sees it.</p>
+        <ul class="checks" id="checkList"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Your top fixes, in order</h2>
+        <p class="sub">Ranked by how many deals each one is likely costing you. Every one of these is fixable — some in an afternoon.</p>
+        <ol class="fixes" id="fixList"></ol>
+      </div>
+
+      <div class="cta">
+        <h2>Want these fixed for you?</h2>
+        <p>This checkup is the outside view. Speed to Lead&trade; by Lumina AI is the system that closes these gaps from the inside — every lead answered in under 30 seconds, followed up until it books, every call picked up around the clock. Book a short demo and one of our representatives will walk your scorecard with you, line by line, and show you exactly what it would look like at your store.</p>
+        <a class="btn" href="https://api.leadconnectorhq.com/widget/bookings/lumina-demo-call" target="_blank" rel="noopener">Book my demo &rarr;</a>
+        <div class="alt">Rather talk it through right now? Luna, our AI assistant, can walk you through your results live — or call us at <a href="tel:+16107728108">(610) 772-8108</a>.</div>
+      </div>
+
+      <div class="card">
+        <h2>Talk to Luna, live</h2>
+        <p class="sub">This is the same Luna your shoppers would meet — video, voice, and all. Ask her anything about your scorecard.</p>
+        <iframe class="lunaFrame" src="https://luna-live-token.netlify.app/widget-ai.html" allow="microphone; camera; autoplay" title="Luna Live — Lumina AI"></iframe>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    Speed to Lead&trade; and Luna Live&trade; are products of Lumina AI, by NovaStar AI Solutions. The checkup scans only your public website and the answers you provide; it changes nothing on your site. Scores reflect how reachable your store is to an online lead — they are guidance, not a guarantee of any result. Questions: <a href="mailto:admin@getluminaai.com">admin@getluminaai.com</a> &middot; <a href="https://getluminaai.com">getluminaai.com</a>
+  </div>
+</footer>
+
+<script>
+  var form = document.getElementById('checkupForm');
+  var errBox = document.getElementById('errBox');
+  var runBtn = document.getElementById('runBtn');
+
+  function verdictFor(score){
+    if (score >= 85) return "Your store is genuinely hard to leak a lead from. Whatever you're doing after hours, it's working — the gaps left are small and specific.";
+    if (score >= 70) return "Solid bones. A lead can reach you and size you up — but a few specific gaps are still quietly handing shoppers to competitors, especially after hours.";
+    if (score >= 50) return "You're reachable in business hours and leaky outside them. That's the most common pattern we see — and it's the most fixable, because the leads are already finding you.";
+    return "Right now, a motivated shopper has to work hard to reach your store — and at night, they mostly can't. The good news: every gap below is a known fix, and your competitors' leads are finding them too.";
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    errBox.style.display = 'none';
+    runBtn.disabled = true;
+    runBtn.textContent = 'Scanning your site — give us a few seconds…';
+
+    var data = {
+      store: document.getElementById('store').value.trim(),
+      website: document.getElementById('website').value.trim(),
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      afterHoursLead: form.querySelector('input[name="afterHoursLead"]:checked').value,
+      replySpeed: form.querySelector('input[name="replySpeed"]:checked').value,
+      afterHoursPhone: form.querySelector('input[name="afterHoursPhone"]:checked').value
+    };
+
+    fetch('https://luna-live-token.netlify.app/api/checkup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+    .then(function(res){
+      runBtn.disabled = false;
+      runBtn.textContent = 'Run my free checkup →';
+      if (!res.ok || !res.j.ok) {
+        errBox.textContent = (res.j && res.j.error) || 'Something went wrong running the scan. Please try again.';
+        errBox.style.display = 'block';
+        return;
+      }
+      var d = res.j;
+      document.getElementById('resTitle').textContent = (d.store ? d.store + ' — ' : '') + 'your scorecard';
+      document.getElementById('resUrl').textContent = 'Scanned: ' + d.url;
+      document.getElementById('scoreNum').textContent = d.score;
+      document.getElementById('verdict').textContent = verdictFor(d.score);
+      document.getElementById('barReach').style.width = (d.groups.reach / 40 * 100) + '%';
+      document.getElementById('valReach').textContent = d.groups.reach + '/40';
+      document.getElementById('barEval').style.width = (d.groups.evaluate / 30 * 100) + '%';
+      document.getElementById('valEval').textContent = d.groups.evaluate + '/30';
+      document.getElementById('barOn').style.width = (d.groups.alwaysOn / 30 * 100) + '%';
+      document.getElementById('valOn').textContent = d.groups.alwaysOn + '/30';
+
+      var ul = document.getElementById('checkList');
+      ul.innerHTML = '';
+      d.checks.forEach(function(c){
+        var li = document.createElement('li');
+        var ic = document.createElement('div');
+        ic.className = 'ic ' + (c.pass ? 'pass' : 'fail');
+        ic.textContent = c.pass ? '✓' : '✗';
+        var body = document.createElement('div');
+        var lbl = document.createElement('div');
+        lbl.className = 'lbl';
+        lbl.textContent = c.label;
+        var dtl = document.createElement('div');
+        dtl.className = 'dtl';
+        dtl.textContent = c.detail;
+        body.appendChild(lbl); body.appendChild(dtl);
+        li.appendChild(ic); li.appendChild(body);
+        ul.appendChild(li);
+      });
+
+      var ol = document.getElementById('fixList');
+      ol.innerHTML = '';
+      d.fixes.forEach(function(f){
+        var li = document.createElement('li');
+        var t = document.createElement('div');
+        t.className = 'ft';
+        t.textContent = f.title;
+        var w = document.createElement('div');
+        w.className = 'fw';
+        w.textContent = f.why;
+        li.appendChild(t); li.appendChild(w);
+        ol.appendChild(li);
+      });
+
+      var results = document.getElementById('results');
+      results.style.display = 'block';
+      results.scrollIntoView({ behavior: 'smooth' });
+    })
+    .catch(function(){
+      runBtn.disabled = false;
+      runBtn.textContent = 'Run my free checkup →';
+      errBox.textContent = 'The scan didn\'t come back. Check your connection and try again — or call us at (610) 772-8108 and we\'ll run it with you.';
+      errBox.style.display = 'block';
+    });
+  });
+</script>
+</body>
+</html>
