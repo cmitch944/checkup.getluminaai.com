@@ -216,6 +216,7 @@
           <div class="scoreBig"><span id="scoreNum">–</span><small> / 100</small></div>
           <div class="verdict" id="verdict"></div>
         </div>
+        <p id="rankLine" style="display:none;margin-top:14px;font-size:19px">Your rank: <b id="rankNum"></b> <span style="color:var(--muted)">of <span id="rankOf"></span> dealerships scored</span></p>
         <div class="bars">
           <div class="barRow"><div>Can a lead reach you?</div><div class="barTrack"><div class="barFill" id="barReach"></div></div><div class="barVal" id="valReach"></div></div>
           <div class="barRow"><div>Can they size you up?</div><div class="barTrack"><div class="barFill" id="barEval"></div></div><div class="barVal" id="valEval"></div></div>
@@ -301,6 +302,11 @@
       document.getElementById('resTitle').textContent = (d.store ? d.store + ' — ' : '') + 'your scorecard';
       document.getElementById('resUrl').textContent = 'Scanned: ' + d.url;
       document.getElementById('scoreNum').textContent = d.score;
+      if (d.rank) {
+        document.getElementById('rankNum').textContent = '#' + d.rank;
+        document.getElementById('rankOf').textContent = d.rankOf;
+        document.getElementById('rankLine').style.display = 'block';
+      }
       document.getElementById('verdict').textContent = verdictFor(d.score);
       document.getElementById('barReach').style.width = (d.groups.reach / 40 * 100) + '%';
       document.getElementById('valReach').textContent = d.groups.reach + '/40';
